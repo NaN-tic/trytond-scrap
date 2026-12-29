@@ -87,6 +87,22 @@ class ScraplineTemplate(ModelSQL, ModelView):
             lines += scrap_line._get_scrap_line(quantity)
         return lines
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.product:
+            parts.append(self.product.rec_name)
+        if self.quantity_formula:
+            parts.append(self.quantity_formula)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('product.rec_name', *clause[1:]),
+            ('quantity_formula', *clause[1:]),
+            ]
+
 
 class ScrapProductMixin():
     __slots__ = ()
@@ -181,6 +197,18 @@ class ScrapLine(ModelSQL, ModelView, ScrapMixin):
                 new_lines += explodded
         new_lines = super().create([l._save_values() for l in new_lines])
         return lines + new_lines
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.product:
+            parts.append(self.product.rec_name)
+        if self.quantity is not None:
+            parts.append(str(self.quantity))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('product.rec_name', *clause[1:])]
 
 
 class ScrapShipment(ModelSQL, ModelView, ScrapMixin):
