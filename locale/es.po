@@ -106,7 +106,6 @@ msgctxt "field:scrap.line,move:"
 msgid "Move"
 msgstr "Movimiento"
 
-
 msgctxt "field:scrap.line,move_effective_date:"
 msgid "Date"
 msgstr "Fecha"
@@ -295,3 +294,27 @@ msgstr "De un solo uso"
 msgctxt "view:product.template:"
 msgid "SCRAP"
 msgstr "envase"
+
+msgctxt "field:scrap.template.line,product:"
+msgid "Scrap Product"
+msgstr "Producto de envase"
+
+msgctxt "model:scrap.category,string:"
+msgid "Scrap Category"
+msgstr "Categoría de envase"
+
+msgctxt "model:scrap.invoice,string:"
+msgid "Scrap Invoice"
+msgstr "Factura de envase"
+
+msgctxt "model:scrap.line,string:"
+msgid "Scrap Line"
+msgstr "Línea de envase"
+
+msgctxt "model:scrap.shipment,string:"
+msgid "Scrap Shipment"
+msgstr "Envío de envase"
+
+msgctxt "model:scrap.template.line,string:"
+msgid "Scrap Template Line"
+msgstr "Línea de plantilla de envase"
