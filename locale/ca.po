@@ -294,3 +294,27 @@ msgstr "Un sol ús"
 msgctxt "view:product.template:"
 msgid "SCRAP"
 msgstr "Envàs"
+
+msgctxt "field:scrap.template.line,product:"
+msgid "Scrap Product"
+msgstr "Producte d'envasos"
+
+msgctxt "model:scrap.category,string:"
+msgid "Scrap Category"
+msgstr "Categoria d'envasos"
+
+msgctxt "model:scrap.invoice,string:"
+msgid "Scrap Invoice"
+msgstr "Factura d'envasos"
+
+msgctxt "model:scrap.line,string:"
+msgid "Scrap Line"
+msgstr "Línia d'envasos"
+
+msgctxt "model:scrap.shipment,string:"
+msgid "Scrap Shipment"
+msgstr "Envasos en l'albarà"
+
+msgctxt "model:scrap.template.line,string:"
+msgid "Scrap Template Line"
+msgstr "Línia de plantilla d'envasos"
